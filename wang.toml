@@ -1,7 +1,7 @@
 [package]
 name = "wang-levenshtein"
 version = "0.1.0"
-entry = "src/lib.wang"
+entry = "src/Lib.wang"
 description = "Levenshtein edit distance, similarity permille and Hamming distance"
 authors = ["Neko"]
 

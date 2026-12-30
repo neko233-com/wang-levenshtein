@@ -14,7 +14,7 @@
 
 ```toml
 [dependencies]
-levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", tag = "v0.1.0" }
+Levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", branch = "main" }
 ```
 
 ## 测试
@@ -23,3 +23,5 @@ levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", tag = "
 wang test tests/Levenshtein.test.wang
 wang test --native tests/Levenshtein.test.wang
 ```
+
+DistanceWithBudget(a,b,maxCells) 在分配前检查动态规划单元积，超预算返回 -1；Distance 默认 16,777,216 单元，RatioPermille 传递 -1。相等/空串直接返回；仅保留较短字符序列的一行 DP，字符解码占线性空间，不分配完整矩阵。Hamming 按 Unicode 标量比较，不等长返回 -1。

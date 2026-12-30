@@ -14,7 +14,7 @@ Levenshtein edit distance, similarity permille and Hamming distance in pure Wang
 
 ```toml
 [dependencies]
-levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", tag = "v0.1.0" }
+Levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", branch = "main" }
 ```
 
 ## Test
@@ -23,3 +23,5 @@ levenshtein = { git = "https://github.com/neko233-com/wang-levenshtein", tag = "
 wang test tests/Levenshtein.test.wang
 wang test --native tests/Levenshtein.test.wang
 ```
+
+DistanceWithBudget(a,b,maxCells) checks the DP cell product before allocation and returns -1 when exhausted. Distance uses a default 16,777,216 cell budget; RatioPermille propagates -1. Equal/empty strings use constant-time result after length checks. The DP keeps one row over the shorter Unicode scalar sequence, with linear decoded character storage, not a full matrix. Hamming compares scalar positions, -1 on unequal lengths.

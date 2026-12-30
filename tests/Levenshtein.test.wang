@@ -1,16 +1,29 @@
-import "../src/lib.wang" as lev;
+import "../src/Lib.wang" as Levenshtein;
 
 @Version("1")
 
 @Test
-fn computes_edit_distance_and_ratio(){
-    AssertEq(lev.Distance("kitten", "sitting"), 3);
-    AssertEq(lev.Distance("", "abc"), 3);
-    AssertEq(lev.Distance("abc", "abc"), 0);
-    AssertEq(lev.Distance("flaw", "lawn"), 2);
-    AssertEq(lev.RatioPermille("abc", "abc"), 1000);
-    AssertEq(lev.RatioPermille("kitten", "sitting"), 571);
-    AssertEq(lev.RatioPermille("", ""), 1000);
-    AssertEq(lev.Hamming("karolin", "kathrin"), 3);
-    AssertEq(lev.Hamming("ab", "abc"), -1);
+fn ComputesEditDistanceAndRatio(){
+    AssertEq(Levenshtein.Distance("kitten", "sitting"), 3);
+    AssertEq(Levenshtein.Distance("", "abc"), 3);
+    AssertEq(Levenshtein.Distance("abc", "abc"), 0);
+    AssertEq(Levenshtein.Distance("flaw", "lawn"), 2);
+    AssertEq(Levenshtein.RatioPermille("abc", "abc"), 1000);
+    AssertEq(Levenshtein.RatioPermille("kitten", "sitting"), 571);
+    AssertEq(Levenshtein.RatioPermille("", ""), 1000);
+    AssertEq(Levenshtein.Hamming("karolin", "kathrin"), 3);
+    AssertEq(Levenshtein.Hamming("ab", "abc"), -1);
+}
+
+@Test
+fn UnicodeSymmetryAndWorkBudget() {
+    AssertEq(Levenshtein.Distance("中文🙂","中文甲"),1);
+    AssertEq(Levenshtein.Distance("🙂","甲🙂乙"),2);
+    AssertEq(Levenshtein.Distance("甲🙂乙","🙂"),2);
+    AssertEq(Levenshtein.Hamming("甲🙂","乙🙂"),1);
+    AssertEq(Levenshtein.DistanceWithBudget("abc","def",8),-1);
+    AssertEq(Levenshtein.DistanceWithBudget("abc","def",9),3);
+    AssertEq(Levenshtein.DistanceWithBudget("abc","abc",0),0);
+    AssertEq(Levenshtein.DistanceWithBudget("abc","",0),3);
+    AssertEq(Levenshtein.DistanceWithBudget("a","b",-1),-1);
 }

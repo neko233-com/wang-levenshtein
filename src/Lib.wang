@@ -1,0 +1,51 @@
+// wang-levenshtein — Levenshtein edit distance, similarity and Hamming distance.
+
+// Distance uses one rolling row over the shorter scalar sequence. The
+// explicit product budget is checked before allocating either split or row.
+pub fn Distance(a:string,b:string)->int64 { return DistanceWithBudget(a,b,16777216); }
+
+pub fn DistanceWithBudget(a:string,b:string,maxCells:int64)->int64 {
+    if(maxCells<0){return -1;}
+    if(a==b){return 0;}
+    const alen:int64=a.Len() as int64;const blen:int64=b.Len() as int64;
+    if(alen==0){return blen;}if(blen==0){return alen;}
+    if(alen>maxCells/blen){return -1;}
+    var outer:string=a;var inner:string=b;
+    if(alen<blen){outer=b;inner=a;}
+    const xs:[string]=outer.Split("");const ys:[string]=inner.Split("");
+    if(xs.Len()<=0 || ys.Len()<=0 || ys.Len()==2147483647){return -1;}
+    const row:List<int64> =List.New();
+    var j:int32=0;while(j<=ys.Len()){row.Push(j as int64);j+=1;}
+    var i:int32=0;
+    while(i<xs.Len()){
+        var diagonal:int64=row.Get(0);row.Set(0,(i as int64)+1);j=1;
+        while(j<=ys.Len()){
+            const previous:int64=row.Get(j);
+            var best:int64=previous+1;
+            const insert:int64=row.Get(j-1)+1;if(insert<best){best=insert;}
+            var cost:int64=0;if(xs[i]!=ys[j-1]){cost=1;}
+            const substitute:int64=diagonal+cost;if(substitute<best){best=substitute;}
+            row.Set(j,best);diagonal=previous;j+=1;
+        }
+        i+=1;
+    }
+    return row.Get(ys.Len());
+}
+
+pub fn RatioPermille(a: string, b: string) -> int64 {
+    var longest: int64 = a.Len();
+    if (b.Len() > a.Len()) { longest = b.Len() as int64; }
+    if (longest == 0) { return 1000; }
+    const d: int64 = Distance(a, b);
+    if (d < 0) { return -1; }
+    return ((longest - d) * 1000) / longest;
+}
+
+pub fn Hamming(a: string, b: string) -> int64 {
+    if (a.Len() != b.Len()) { return -1; }
+    if(a==b){return 0;}
+    const xs:[string]=a.Split("");const ys:[string]=b.Split("");
+    var diff:int64=0;var i:int32=0;
+    while(i<xs.Len()){if(xs[i]!=ys[i]){diff+=1;}i+=1;}
+    return diff;
+}
